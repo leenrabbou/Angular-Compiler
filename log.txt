@@ -1,0 +1,6 @@
+Semantic Error: Mismatch closing tag: expected </ul>, but found </div> at line 62.
+Semantic Error: Undeclared variable 'selectedProduct' used at lines: [12, 13]
+Semantic Error: Undeclared variable 'products' used at lines: [18]
+helloWorld is not a known element at line 9:
+1. If helloWorld is an Angular component, then verify that it is included in the '@Component.imports' of this component.
+2. If helloWorld is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@Component.schemas' of this component to suppress this message.

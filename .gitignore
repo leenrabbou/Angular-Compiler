@@ -1,0 +1,16 @@
+.idea/
+*.iml
+out/
+build/
+target/
+*.class
+*.jar
+*.war
+*.ear
+.DS_Store
+Thumbs.db
+*.tmp
+*.temp
+*.swp
+*.bak
+gen/

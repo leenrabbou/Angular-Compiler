@@ -1,0 +1,265 @@
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+
+@Component({
+  selector: 'hello-world',
+  imports: [CommonModule],
+  template: ``,
+})
+export class HelloWorldComponent {}
+
+@Component({
+  selector: 'product-card',
+  imports: [CommonModule],
+  template: `
+    <div class="product-card">
+      <img [src]="item.image" alt="{{ item.name }}" />
+      <p class="name">{{ item.name }}</p>
+      <p class="desc">{{ item.desc }}</p>
+    </div>
+  `,
+  styles: `
+    .product-card {
+      flex-grow: 1;
+      margin: 0px 300px 0px 100px;
+      height: 630px;
+      border-radius: 5px;
+      box-shadow: 0px 5px 12px gray;
+      padding: 20px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    img{
+      width: 100%;
+      height: 85%;
+      object-fit: fill;
+      border-radius: 5px;
+    }
+    .name {
+      font-size: 25px;
+      font-weight: bold;
+      padding: 10px 0;
+    }
+    .desc{
+      padding: 5px 0;
+    }
+  `,
+})
+export class ProductCardComponent {
+  @Input() item!: { name: String; image: String; desc: String };
+}
+
+@Component({
+  selector: 'product-list',
+  imports: [CommonModule],
+  template: `
+    <ul class="side-bar">
+      <li *ngFor="let item of items" (click)="select.emit(item)">
+        {{ item.name }}
+        <p> {{item.desc}}</p>
+      </li>
+
+    </ul>
+  `,
+  styles: `
+    .side-bar {
+      width: 250px;
+      position: fixed;
+      right: 0;
+      top: 40px;
+      padding: 20px 40px;
+      display: flex;
+      flex-direction: column;
+      list-style: none;
+    }
+
+    .side-bar li {
+      cursor: pointer;
+      padding: 10px;
+      margin: 0 0 5px 0;
+      border-radius: 5px;
+      text-align: center;
+      box-shadow: 0px 5px 10px gray;
+    }
+  `,
+})
+export class ProductListComponent {
+  @Input() items!: { name: String; image: String; desc: String }[];
+  @Output() select = new EventEmitter<any>();
+}
+
+@Component({
+  selector: 'app-root',
+  imports: [
+    CommonModule,
+    FormsModule,
+    HelloWorldComponent,
+    ProductListComponent,
+    ProductCardComponent,
+  ],
+  template: `
+    <main class="main-tag">
+      <hello-world></hello-world>
+
+      <product-card *ngIf="selected" [item]="selected"></product-card>
+
+      <div class="container">
+        <button class="btn" (click)="showDialog = true">'Add Product'</button>
+
+        <product-list
+          [items]="products"
+          (select)="onProductSelected($event)"
+        ></product-list>
+      </div>
+    </main>
+
+    <div *ngIf="showDialog" class="dialog-backdrop">
+      <div class="dialog-box">
+        <input
+          class="input-name"
+          placeholder="Name"
+          [(ngModel)]="newProduct.name"
+        />
+        <input
+          class="input-image"
+          placeholder="Image URL"
+          [(ngModel)]="newProduct.image"
+        />
+        <textarea
+          class="input-description"
+          placeholder="Description"
+          [(ngModel)]="newProduct.desc"
+        ></textarea>
+        <button class="btn-save" (click)="addProduct()">'Save'</button>
+        <button class="btn-cancel" (click)="showDialog = false">'Cancel'</button>
+      </div>
+    </div>
+  `,
+  styles: `
+    * {
+      margin: 0;
+      padding: 0;
+    }
+
+    .main-tag {
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      align-items: center;
+      padding: 15px;
+    }
+
+    .container {
+      margin: 300px;
+    }
+
+    .btn {
+      width: 120px;
+      position: fixed;
+      right: 40px;
+      top: 25px;
+      height: 30px;
+      background-color: green;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .dialog-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: gray;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dialog-box {
+      background-color: white;
+      padding: 20px;
+      border-radius: 8px;
+      width: 300px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .input-name {
+      padding: 8px;
+      border: 1px solid gray;
+    }
+   .input-image {
+      padding: 8px;
+      border: 1px solid gray;
+    }
+    .input-description {
+      height: 80px;
+      padding: 8px;
+      border: 1px solid gray;
+    }
+
+    .btn-save {
+      background-color: green;
+      padding: 8px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .btn-cancel {
+      background-color: red;
+      padding: 8px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+  `,
+})
+export class AppComponent {
+  showDialog = false;
+  newProduct = { name: '', image: '', desc: '', };
+
+  addProduct() {
+    if (this.newProduct.name) {
+      if (this.newProduct.image) {
+        if (this.newProduct.desc) {
+          this.products.push({ ...this.newProduct });
+          this.newProduct = { name: '', image: '', desc: '' };
+          this.showDialog = false;
+        }
+      }
+    }
+  }
+
+  products = [
+    {
+      name: 'Wireless Bluetooth Headphones',
+      image: '../assets/p.jpg',
+      desc: 'Enjoy high-quality sound and noise cancellation...',
+    },
+    {
+      name: 'Stainless Steel Water Bottle',
+      image: '../assets/B0.jpg',
+      desc: 'Keep your drinks cold for 24 hours...',
+    },
+    {
+      name: 'Modern Desk Lamp',
+      image: '../assets/Lapm3.jpg',
+      desc: 'This energy-efficient lamp offers adjustable...',
+    },
+    {
+      name: 'Smart Fitness Watch',
+      image: '../assets/watch2.jpg',
+      desc: 'Track your fitness goals, monitor heart rate...',
+    },
+    {
+      name: 'Ceramic Coffee Mug',
+      image: '../assets/mug.jpg',
+      desc: 'Start your day right with this elegant...',
+    },
+  ];
+
+  selected: any = null;
+  onProductSelected(product: any) {
+    this.selected = product;
+  }
+}
